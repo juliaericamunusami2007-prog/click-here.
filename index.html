@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- UPDATED FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Alex Brush', cursive; /* changed font */
+      background: linear-gradient(#f8d7da, #f4c2c2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,182,193,0.4), transparent 60%);
+      animation: glowMove 14s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes glowMove {
+      0% { transform: translate(-20%, -20%); }
+      50% { transform: translate(20%, 20%); }
+      100% { transform: translate(-20%, -20%); }
+    }
+
+    .open-btn {
+      padding: 18px 40px;
+      font-size: 22px;
+      border-radius: 40px;
+      border: none;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      z-index: 5;
+    }
+
+    .card {
+      background: #efd3d3;
+      width: 85%;
+      max-width: 650px;
+      padding: 60px 40px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      display: none;
+      position: relative;
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card.show { animation: riseFade 1.6s ease forwards; }
+    @keyframes riseFade { to { opacity: 1; transform: translateY(0); } }
+
+    h1,h2 { font-family: 'Great Vibes', cursive; color:#b11226; animation: heartbeat 2s infinite; }
+    h1 { font-size: 60px; margin:0; }
+    h2 { font-size:50px; margin-bottom:20px; }
+
+    p { color:#b11226; font-size:26px; }
+
+    .signature {
+      margin-top:40px;
+      font-family:'Great Vibes', cursive;
+      font-size:28px;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 22px;
+      opacity: 0.8;
+      animation: floatUp 7s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from{transform:translateY(110vh);}
+      to{transform:translateY(-10vh);}
+    }
+
+    .heart-btn {
+      font-size: 36px;
+      cursor: pointer;
+    }
+
+    #hiddenLetter {
+      display:none;
+      font-size:22px;
+      margin-top:10px;
+      white-space:nowrap;
+    }
+
+    .balloon-message {
+      position: fixed;
+      top:75px;
+      max-width:200px;
+      background:#efd3d3;
+      padding:12px;
+      border-radius:10px;
+      font-size:18px;
+      color:#b11226;
+      display:none;
+      z-index:20;
+    }
+
+    .love-counter {
+      position: fixed;
+      bottom: 150px;
+      right: 15px;
+      font-size:18px;
+      color:#b11226;
+      z-index:20;
+      cursor:pointer;
+      display:none;
+    }
+
+    .counter-secret {
+      display:none;
+      font-size:22px;
+      font-family:'Alex Brush',cursive;
+      margin-top:6px;
+    }
+  </style>
+</head>
+
+<body>
+
+<button class="open-btn" onclick="openCard()">Open Me ❤️</button>
+
+<div class="card" id="card">
+  <h1>Happy Valentine’s Day</h1>
+  <h2>My Love</h2>
+
+  <p>To the one who holds the key to my heart 🔑❤️, my rock, my safe place 🫂, my home, my soulmate 🤍, my other half, my forever person 👫, I love you with every ounce of love that my heart holds 💘.</p>
+
+  <p>You are the sweetest soul I've ever known. Cheers to our 2nd Valentine's Day together, and here's to forevermore ahead!!! 🎉❤️</p>
+
+  <div>
+    <span class="heart-btn" onclick="toggleLetter()">💌</span>
+    <div id="hiddenLetter"></div>
+  </div>
+
+  <p class="signature">With love, always, your girl</p>
+</div>
+
+<div class="love-counter" id="loveCounter">
+  Together for <span id="counterTime"></span> <span id="counterHeart">❤️</span>
+  <div class="counter-secret" id="counterSecret"></div>
+</div>
+
+<audio id="music" src="lockedoutofheaven.mp3"></audio>
+
+<script>
+
+/* TYPEWRITER FUNCTION */
+function typeWriter(el,text,speed=25){
+  el.innerHTML="";
+  let i=0;
+  const t=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length) clearInterval(t);
+  },speed);
+}
+
+/* OPEN */
+function openCard(){
+  document.querySelector(".open-btn").style.display="none";
+  const card=document.getElementById("card");
+  card.style.display="block";
+  card.classList.add("show");
+  document.getElementById("loveCounter").style.display="block";
+  document.getElementById("music").play();
+  startFloatingHearts();
+}
+
+/* FLOATING ❤️💋✨ */
+function startFloatingHearts(){
+  const icons=["❤️","💋"];
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="floating-heart";
+    h.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },500);
+}
+
+/* 💌 TYPING LETTER */
+function toggleLetter(){
+  const letter=document.getElementById("hiddenLetter");
+  letter.style.display="block";
+  typeWriter(letter,"I will love you till my last breath ❤️",30);
+}
+
+/* TIMER */
+const start=new Date("2024-10-08T00:00:00");
+
+setInterval(()=>{
+  const diff=new Date()-start;
+  const days=Math.floor(diff/86400000);
+  document.getElementById("counterTime").innerText=days+" days";
+},1000);
+
+/* HEART SECRET */
+document.getElementById("counterHeart").onclick=function(){
+  const s=document.getElementById("counterSecret");
+  s.style.display="block";
+  typeWriter(s,"For YOU, the WORLD 💋",30);
+};
+
+</script>
+
+</body>
+</html>
